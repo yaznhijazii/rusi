@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rusi Card Tracker - Premium Gaming Tool</title>
+    <meta name="description"
+        content="A premium tool to track cards in the Rusi game. Manage players and visualize card ownership with a dynamic pivot table.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="glow-text">RUSI TRACKER</h1>
+            <p class="subtitle">Card Intelligence System</p>
+        </header>
+
+        <main>
+            <section id="setup-section" class="glass-panel">
+                <div class="section-header">
+                    <h2>Manage Players</h2>
+                    <div class="input-group">
+                        <input type="text" id="player-name-input" placeholder="Enter player name...">
+                        <button id="add-player-btn" class="primary-btn">Add Player</button>
+                    </div>
+                </div>
+                <div id="player-list" class="chip-container">
+                    <!-- Players will appear here -->
+                </div>
+            </section>
+
+            <section id="hand-preview-section" class="glass-panel hidden">
+                <div class="section-header">
+                    <h2 id="preview-title">Player's Hand</h2>
+                    <button id="close-preview" class="remove-chip">×</button>
+                </div>
+                <div id="player-hand-icons" class="hand-grid">
+                    <!-- Card icons will appear here -->
+                </div>
+            </section>
+
+            <section id="tracker-section" class="glass-panel">
+                <div class="section-header">
+                    <div class="header-main">
+                        <h2>Card Matrix</h2>
+                        <p class="hint">Click cells to assign cards. Highlighted rows show completed sets.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" id="card-search" placeholder="Search value (e.g. 10, Girl)..."
+                            class="small-input">
+                        <div class="shape-filters">
+                            <button class="filter-btn active" data-shape="all">All</button>
+                            <button class="filter-btn" data-shape="Sanak">Sanak</button>
+                            <button class="filter-btn" data-shape="Denary">Denary</button>
+                            <button class="filter-btn" data-shape="Bastony">Bastony</button>
+                            <button class="filter-btn" data-shape="Kobbeh">Kobbeh</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="suggestion-box" class="suggestion-tray hidden">
+                    <!-- Suggestions will appear here -->
+                </div>
+                <div class="table-container">
+                    <table id="pivot-table">
+                        <thead>
+                            <tr id="table-header-row">
+                                <th class="sticky-col">Card / Shape</th>
+                                <!-- Player names will be injected here -->
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Matrix rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <button id="reset-btn" class="secondary-btn">Reset All</button>
+            <p>&copy; 2026 Rusi Intelligence Tool</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
